@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDT Kepolisian | Pink Theme</title>
+
+<style>
+:root{
+  --bg:#2a0f1d;
+  --panel:#3a1023;
+  --card:#4a1530;
+  --border:#ff8fb1;
+  --primary:#ff5d8f;
+  --primary-dark:#e63e73;
+  --text:#fff;
+  --muted:#ffd6e3;
+  --danger:#ff3b3b;
+}
+
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:var(--bg);color:var(--text)}
+.app{max-width:430px;margin:auto;padding:14px}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  padding:16px;
+  border-radius:14px;
+  text-align:center;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+/* ACCORDION */
+.acc-btn{
+  width:100%;
+  margin-top:12px;
+  padding:14px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:14px;
+  display:flex;
+  justify-content:space-between;
+  font-weight:700;
+  cursor:pointer;
+}
+.acc-btn.open{background:var(--card)}
+
+.panel{
+  max-height:0;
+  overflow:hidden;
+  transition:.3s ease;
+  background:var(--panel);
+  border-radius:14px;
+  padding:0 14px;
+}
+.panel.active{max-height:6000px;padding:14px}
+
+/* ROW */
+.row{
+  display:flex;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+}
+.row:last-child{border-bottom:0}
+.code{font-weight:700;color:#ff8fb1}
+.meta{font-size:13px;color:var(--muted)}
+
+/* ACTIONS */
+.actions button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:0;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:white;
+  font-weight:800;
+}
+.actions .reset{background:linear-gradient(135deg,#ff4d6d,#c9184a)}
+
+/* SUMMARY */
+.summary{
+  margin-top:14px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+}
+.line{display:flex;justify-content:space-between;margin-bottom:6px}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#000;
+  padding:10px 18px;
+  border-radius:20px;
+  font-weight:800;
+  opacity:0;
+  animation:toast .25s forwards;
+  z-index:9999;
+}
+@keyframes toast{
+  to{opacity:1;transform:translate(-50%,-10px)}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<div class="header">💗 PASAL KEPOLISIAN Glory IX💗<br>by 
+Kitcuyy</div>
+
+<script>
+function row(k,n,d,p,i){
+return `<div class="row">
+<input type="checkbox" data-pasal="${k}" data-denda="${d}" data-penjara="${p}" data-impound="${i}">
+<div>
+<div class="code">${k} — ${n}</div>
+<div class="meta">Denda $${d.toLocaleString()} | Penjara ${p} bln | Impound ${i} hari</div>
+</div></div>`;
+}
+</script>
+
+<button class="acc-btn">Pasal A – Lalu Lintas</button><div class="panel" id="A"></div>
+<button class="acc-btn">Pasal B – Kejahatan Umum</button><div class="panel" id="B"></div>
+<button class="acc-btn">Pasal C – Kekerasan</button><div class="panel" id="C"></div>
+<button class="acc-btn">Pasal D – Narkotika</button><div class="panel" id="D"></div>
+<button class="acc-btn">Pasal E – Senjata</button><div class="panel" id="E"></div>
+<button class="acc-btn">Pasal F – Terorisme</button><div class="panel" id="F"></div>
+<button class="acc-btn">Pasal G – Finansial</button><div class="panel" id="G"></div>
+<button class="acc-btn">Pasal H – Ketertiban</button><div class="panel" id="H"></div>
+
+<div class="actions">
+<button class="reset" onclick="resetAll()">RESET</button>
+<button onclick="copyPasal()">COPY PASAL</button>
+<button onclick="copyDenda()">COPY DENDA</button>
+<button onclick="copyPenjara()">COPY PENJARA</button>
+<button onclick="copyImpound()">COPY IMPOUND</button>
+</div>
+
+<div class="summary">
+<div class="line"><span>Total Denda</span><span id="td">$0</span></div>
+<div class="line"><span>Total Penjara</span><span id="tp">0 bulan</span></div>
+<div class="line"><span>Total Impound</span><span id="ti">0 hari</span></div>
+</div>
+
+</div>
+
+<script>
+function toast(t){
+ const x=document.createElement('div');
+ x.className='toast';x.textContent=t;
+ document.body.appendChild(x);
+ setTimeout(()=>x.remove(),1800);
+}
+
+/* ISI PASAL */
+A.innerHTML+=row("A01","Tidak Memiliki SIM",10000,0,1);
+A.innerHTML+=row("A02","Melawan Arus",8000,0,1);
+A.innerHTML+=row("A03","Lampu Merah",9000,0,1);
+A.innerHTML+=row("A04","oleng oleng",1000,100,10);
+
+B.innerHTML+=row("B01","Pencurian",20000,2,0);
+B.innerHTML+=row("B02","Perampokan",30000,4,0);
+
+C.innerHTML+=row("C01","Penganiayaan",25000,3,0);
+
+D.innerHTML+=row("D01","Narkotika",35000,5,0);
+
+E.innerHTML+=row("E01","Senjata Ilegal",45000,4,0);
+
+F.innerHTML+=row("F01","Aksi Teror",120000,15,0);
+
+G.innerHTML+=row("G01","Penipuan",30000,3,0);
+
+H.innerHTML+=row("H01","Melawan Petugas",20000,2,0);
+
+/* LOGIC */
+const cb=document.querySelectorAll('input[type=checkbox]');
+const td=document.getElementById('td');
+const tp=document.getElementById('tp');
+const ti=document.getElementById('ti');
+
+function update(){
+ let d=0,p=0,i=0;
+ cb.forEach(x=>x.checked&&(d+=+x.dataset.denda,p+=+x.dataset.penjara,i+=+x.dataset.impound));
+ td.textContent='$'+d.toLocaleString();
+ tp.textContent=p+' bulan';
+ ti.textContent=i+' hari';
+}
+cb.forEach(x=>x.onchange=update);
+
+function resetAll(){cb.forEach(x=>x.checked=false);update();toast("Semua pasal direset")}
+function copyPasal(){
+ const r=[...cb].filter(x=>x.checked).map(x=>x.dataset.pasal).join(', ');
+ if(!r) return toast("Tidak ada pasal dipilih");
+ navigator.clipboard.writeText(r);toast("Pasal disalin");
+}
+function copyDenda(){navigator.clipboard.writeText(td.textContent);toast("Denda disalin")}
+function copyPenjara(){navigator.clipboard.writeText(tp.textContent);toast("Penjara disalin")}
+function copyImpound(){navigator.clipboard.writeText(ti.textContent);toast("Impound disalin")}
+
+document.querySelectorAll('.acc-btn').forEach(b=>{
+ b.onclick=()=>{b.classList.toggle('open');b.nextElementSibling.classList.toggle('active')}
+});
+</script>
+
+</body>
+</html>
